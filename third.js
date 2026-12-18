@@ -64,7 +64,7 @@ function animate() {
     }
 
     if (progress < totalPoints) {
-        progress += 3;
+        progress += 1;
     }
 
     requestAnimationFrame(animate);
