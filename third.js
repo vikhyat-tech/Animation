@@ -49,7 +49,7 @@ function animate() {
         }
     }
 
-    progress += 1;
+    progress += 0.2;
 
     if (progress > 120) {
         progress = 120;
