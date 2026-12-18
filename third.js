@@ -10,8 +10,10 @@ function resize() {
 resize();
 window.addEventListener("resize", resize);
 
-let scale = 1;
 let progress = 0;
+
+const totalPoints = 1200;
+const totalLayers = 6;
 
 function heart(t) {
     return {
@@ -34,25 +36,35 @@ function animate() {
     ctx.font = "bold 9px Arial";
     ctx.textAlign = "center";
 
-    for (let layer = 11; layer <= 16; layer++) {
-        const s = size * layer / 14;
+    // Draw each layer one after another
+    const pointsPerLayer = totalPoints / totalLayers;
 
-        for (let i = 0; i < progress; i++) {
-            const t = (i / 120) * Math.PI * 2;
+    for (let layer = 0; layer < totalLayers; layer++) {
+
+        const completedPoints = Math.max(
+            0,
+            Math.min(
+                pointsPerLayer,
+                progress - layer * pointsPerLayer
+            )
+        );
+
+        const s = size * (11 + layer) / 14;
+
+        for (let i = 0; i < completedPoints; i++) {
+
+            const t = (i / pointsPerLayer) * Math.PI * 2;
             const p = heart(t);
 
-            ctx.fillText(
-                "I love you",
-                cx + p.x * s,
-                cy + p.y * s
-            );
+            const x = cx + p.x * s;
+            const y = cy + p.y * s;
+
+            ctx.fillText("I love you", x, y);
         }
     }
 
-    progress += 0.2;
-
-    if (progress > 120) {
-        progress = 120;
+    if (progress < totalPoints) {
+        progress += 3;
     }
 
     requestAnimationFrame(animate);
